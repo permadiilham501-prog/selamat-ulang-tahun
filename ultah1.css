@@ -1,0 +1,168 @@
+body {
+    background-color: #ffebee;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+/* --- NUMPAD / LOCK SCREEN --- */
+.overlay {
+    text-align: center;
+}
+
+.dots-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.dot {
+    width: 15px;
+    height: 15px;
+    border: 2px solid #f48fb1;
+    border-radius: 50%;
+}
+
+.dot.active { 
+    background: #ec407a; 
+    box-shadow: 0 0 10px #f48fb1; 
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    gap: 15px;
+    justify-content: center;
+}
+
+button {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 1px solid #f8bbd0;
+    background: white;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ad1457;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.9);
+    background: #fce4ec;
+}
+
+button.red { background: #ff80ab; color: white; border: none; }
+button.cyan { background: #f06292; color: white; border: none; }
+
+/* --- MAIN CONTENT (ANTI-NUMPUK) --- */
+.content {
+    display: flex;
+    flex-direction: column; /* Biar di HP berjejer ke bawah */
+    align-items: center;
+    gap: 40px;
+    animation: fadeIn 1s ease-in;
+}
+
+/* Kotak Galeri */
+.gallery {
+    display: flex;
+    flex-wrap: wrap; /* Supaya foto turun ke bawah kalau gak muat */
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Kotak Foto Individual */
+.photo {
+    background: white;
+    padding: 10px 10px 30px 10px; /* Bawah agak lebar ala polaroid */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 220px;
+    transform: rotate(-3deg);
+    transition: 0.3s;
+}
+
+.photo:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.photo img {
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+.photo p {
+    text-align: center;
+    font-size: 14px;
+    margin: 10px 0 0;
+    color: #880e4f;
+    font-weight: bold;
+}
+
+/* Sisi Tulisan */
+.text-side {
+    text-align: center;
+    max-width: 500px;
+    color: #880e4f;
+}
+
+.stamp {
+    background: #ec407a;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #ad1457;
+}
+
+.quote {
+    font-style: italic;
+    color: #e91e63;
+    margin-top: 25px;
+    border-top: 1px solid #f8bbd0;
+    padding-top: 15px;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- TAMPILAN LAPTOP (Layar Lebar) --- */
+@media (min-width: 768px) {
+    .content {
+        flex-direction: row; /* Berjejer sampingan kalau di laptop */
+        justify-content: space-evenly;
+        text-align: left;
+    }
+    
+    .text-side {
+        text-align: left;
+    }
+}
